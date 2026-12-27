@@ -35,8 +35,8 @@
 
       <div>
         <div class="grid grid-cols-1 items-center gap-3.5 sm:grid-cols-16">
-          <SimulatorSettings ref="settings-ref" storage-key="dungeon_sim" :default-threads="4" :default-iterations="50000" class="col-span-16 sm:col-span-6" />
-          <div class="col-span-16 flex gap-1 sm:col-span-10">
+          <SimulatorSettings ref="settings-ref" storage-key="dungeon_sim" :default-threads="4" :default-iterations="50000" class="col-span-1 sm:col-span-6" />
+          <div class="col-span-1 flex gap-1 sm:col-span-10">
             <SFButton variant="outline" block :disabled="isSimulating ? 'loading' : isRunning || !canSimulateSelected" @click="simulate">
               {{ localize('simulate_one') }}
             </SFButton>
