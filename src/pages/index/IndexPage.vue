@@ -43,7 +43,8 @@
           />
           <SFHeading v-else level="2" type="accent" class="col-span-full mt-5 text-base! font-black! tracking-[0.08em] uppercase first:mt-0">{{ localize(`groups.${entry.group}`) }}</SFHeading>
         </template>
-      </TransitionGroup>
+        </TransitionGroup>
+      </section>
 
       <template #footer-left>
         <SFParagraph v-if="BUILD_INFO">
