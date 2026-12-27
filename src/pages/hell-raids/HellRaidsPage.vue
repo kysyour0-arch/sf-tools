@@ -59,8 +59,8 @@
           </SFButton>
         </div>
 
-        <div class="mt-10 grid grid-cols-16 items-center gap-3.5">
-          <SFButton variant="outline" block class="col-span-5" :disabled="!isEditorValid" @click="addPlayer">
+        <div class="mt-10 grid grid-cols-1 items-center gap-3.5 md:grid-cols-16">
+          <SFButton variant="outline" block class="md:col-span-5" :disabled="!isEditorValid" @click="addPlayer">
             {{ localize.global('simulator.add') }}
           </SFButton>
           <div class="col-span-5">
@@ -68,7 +68,7 @@
               {{ localize.global('simulator.save') }}
             </SFButton>
           </div>
-          <div class="col-span-6 flex justify-end gap-2">
+          <div class="flex justify-end gap-2 md:col-span-6">
             <SFTooltip :content="localize.global('simulator.clipboard.paste_mode')">
               <SFButton variant="outline" icon class="size-9.5" :aria-label="localize.global('simulator.clipboard.paste_mode')" :aria-pressed="pasteMode" :class="{ 'bg-accent text-black': pasteMode }" @click="pasteMode = !pasteMode">
                 <SFIcon name="paste" />
