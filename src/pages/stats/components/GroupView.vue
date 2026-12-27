@@ -37,6 +37,7 @@
         <ScriptButton :identifier="identifier" table="group" :assigned="assigned" :override="scriptOverride" @swap="swapScript" />
       </div>
     </div>
+    <div ref="mobile-cards-ref" class="group-mobile-cards" aria-live="polite" />
     <table ref="table-ref" class="sftools-table" />
     <ContextMenu ref="menu-ref" :items="menuItems" />
   </div>
@@ -84,6 +85,7 @@ defineExpose({
 const localize = useLocalize('stats')
 
 const tableElement = useTemplateRef('table-ref')
+const mobileCardsElement = useTemplateRef('mobile-cards-ref')
 const menu = useTemplateRef('menu-ref')
 
 const identifier = ref('')
@@ -135,6 +137,7 @@ onMounted(() => {
   table = new TableController(tableElement.value as HTMLTableElement, TableType.Group)
   table.subscribe('change', () => {
     table.bodyElement.insertAdjacentHTML('beforeend', '<tr style="height: 2em;"></tr>')
+    queueMicrotask(renderMobileCards)
   })
   table.subscribe('inject', (element) => {
     const clickableElements = Array.from(element.querySelectorAll<HTMLElement>('[data-id]'))
@@ -252,6 +255,92 @@ function load() {
   table.setEntries(entries)
 
   table.refresh()
+  renderMobileCards()
+}
+
+function renderMobileCards() {
+  const root = mobileCardsElement.value
+  const source = tableElement.value
+  if (!root || !source) return
+
+  root.replaceChildren()
+  const rows = Array.from(source.querySelectorAll<HTMLTableRowElement>('tr.css-entry'))
+  const headerRow = source.querySelectorAll<HTMLTableRowElement>('tr.headers')[1]
+  const labels = headerRow ? Array.from(headerRow.cells).map((cell) => cell.textContent?.trim() || '') : []
+
+  for (const row of rows) {
+    const cells = Array.from(row.cells)
+    const playerLink = row.querySelector<HTMLElement>('[data-id]')
+    const card = document.createElement('article')
+    card.className = 'group-mobile-card'
+
+    const heading = document.createElement('div')
+    heading.className = 'group-mobile-card-heading'
+    const name = document.createElement('strong')
+    name.textContent = playerLink?.textContent?.trim() || cells[1]?.textContent?.trim() || 'Członek gildii'
+    heading.append(name)
+    const number = document.createElement('span')
+    number.textContent = cells[0]?.textContent?.trim() || ''
+    heading.append(number)
+    card.append(heading)
+
+    const primary = document.createElement('div')
+    primary.className = 'group-mobile-primary'
+    const primaryIndexes = labels.map((label, index) => ({ label: label.toLowerCase(), index })).filter(({ label }) => /class|rank|level|main|con|portal/.test(label))
+    for (const { index } of primaryIndexes) {
+      const cell = cells[index]
+      if (!cell || !cell.textContent?.trim()) continue
+      const item = document.createElement('span')
+      item.textContent = `${labels[index]}: ${cell.textContent.trim()}`
+      primary.append(item)
+    }
+    card.append(primary)
+
+    const details = document.createElement('details')
+    details.className = 'group-mobile-details'
+    const summary = document.createElement('summary')
+    summary.textContent = 'Wszystkie statystyki'
+    details.append(summary)
+    const grid = document.createElement('dl')
+    grid.className = 'group-mobile-stats'
+    cells.forEach((cell, index) => {
+      const label = labels[index] || (index === 0 ? 'Nr' : `Dane ${index + 1}`)
+      const value = cell.textContent?.trim() || ''
+      if (!value || index === 1 && playerLink) return
+      const term = document.createElement('dt')
+      term.textContent = label
+      const data = document.createElement('dd')
+      data.textContent = value
+      grid.append(term, data)
+    })
+    details.append(grid)
+    card.append(details)
+
+    if (playerLink?.dataset.id) {
+      card.classList.add('group-mobile-card-clickable')
+      card.addEventListener('click', (event) => {
+        if ((event.target as HTMLElement).closest('summary')) return
+        useDialog(PlayerDetailDialog, { identifier: playerLink.dataset.id as string, timestamp: timestamp.value, reference: reference.value || timestamp.value })
+      })
+    }
+    root.append(card)
+  }
+
+  const extraRows = Array.from(source.querySelectorAll<HTMLTableRowElement>('tr')).filter((row) => !row.classList.contains('css-entry') && !row.classList.contains('headers') && !row.hasAttribute('data-entry-injector'))
+  const extraTexts = extraRows.map((row) => row.textContent?.replace(/\\s+/g, ' ').trim() || '').filter(Boolean)
+  if (extraTexts.length) {
+    const panel = document.createElement('section')
+    panel.className = 'group-mobile-summary'
+    const title = document.createElement('h3')
+    title.textContent = 'Podsumowanie gildii'
+    panel.append(title)
+    for (const text of extraTexts) {
+      const line = document.createElement('p')
+      line.textContent = text
+      panel.append(line)
+    }
+    root.append(panel)
+  }
 }
 
 function swapScript(key: string) {
@@ -315,3 +404,26 @@ function exportFile() {
   })
 }
 </script>
+
+
+<style>
+.group-mobile-cards { display: none; }
+@media (max-width: 767px) {
+  .group-mobile-cards { display: grid; gap: 0.75rem; margin: 0.5rem 0 1rem; }
+  :deep(.sftools-table) { display: none !important; }
+  .group-mobile-card, .group-mobile-summary { min-width: 0; padding: 0.85rem; border: 1px solid rgb(255 255 255 / 0.14); border-radius: 0.8rem; background: #1b1c1d; box-shadow: 0 3px 12px rgb(0 0 0 / 0.18); }
+  .group-mobile-card-clickable { cursor: pointer; }
+  .group-mobile-card-heading { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding-bottom: 0.55rem; border-bottom: 1px solid rgb(255 255 255 / 0.12); }
+  .group-mobile-card-heading strong { min-width: 0; overflow-wrap: anywhere; color: #ffa500; font-size: 1.05rem; }
+  .group-mobile-card-heading span { flex: 0 0 auto; color: rgb(255 255 255 / 0.55); font-size: 0.8rem; }
+  .group-mobile-primary { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.65rem; }
+  .group-mobile-primary span { padding: 0.25rem 0.45rem; border-radius: 0.4rem; background: rgb(255 165 0 / 0.1); color: rgb(255 255 255 / 0.9); font-size: 0.78rem; }
+  .group-mobile-details { margin-top: 0.7rem; }
+  .group-mobile-details summary { padding: 0.35rem 0; color: #ffa500; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
+  .group-mobile-stats { display: grid; grid-template-columns: minmax(0, 1fr) minmax(4rem, auto); gap: 0.35rem 0.75rem; margin: 0.55rem 0 0; font-size: 0.82rem; }
+  .group-mobile-stats dt { color: rgb(255 255 255 / 0.58); overflow-wrap: anywhere; }
+  .group-mobile-stats dd { margin: 0; text-align: right; overflow-wrap: anywhere; font-weight: 700; }
+  .group-mobile-summary h3 { margin: 0 0 0.55rem; color: #ffa500; font-weight: 700; }
+  .group-mobile-summary p { margin: 0.35rem 0; font-size: 0.82rem; line-height: 1.45; overflow-wrap: anywhere; }
+}
+</style>
