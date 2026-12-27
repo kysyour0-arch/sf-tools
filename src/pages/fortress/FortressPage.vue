@@ -20,8 +20,8 @@
       </div>
 
       <div>
-        <div class="grid grid-cols-16 items-center gap-3.5">
-          <div class="col-span-4 flex gap-2">
+        <div class="grid grid-cols-1 items-center gap-3.5 md:grid-cols-16">
+          <div class="flex gap-2 md:col-span-4">
             <SFTooltip :content="localize.global('simulator.add')">
               <SFButton variant="outline" class="flex-1" :aria-label="localize.global('simulator.add')" :disabled="!isEditorValid" @click="addSetup">
                 <SFIcon name="plus" />
@@ -33,8 +33,8 @@
               </SFButton>
             </SFTooltip>
           </div>
-          <SimulatorSettings ref="settings-ref" storage-key="fortress_sim" :default-threads="4" :default-iterations="10000" class="col-span-7" />
-          <SFButton variant="outline" block :disabled="isSimulating ? 'loading' : setups.length === 0 || !isSettingsValid" class="col-span-5" @click="simulate">
+          <SimulatorSettings ref="settings-ref" storage-key="fortress_sim" :default-threads="4" :default-iterations="10000" class="md:col-span-7" />
+          <SFButton variant="outline" block :disabled="isSimulating ? 'loading' : setups.length === 0 || !isSettingsValid" class="md:col-span-5" @click="simulate">
             {{ localize.global('simulator.simulate') }}
           </SFButton>
         </div>
