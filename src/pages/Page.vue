@@ -2,10 +2,10 @@
   <header class="fixed inset-x-0 top-0 z-10 flex h-[50px] items-center gap-2 pr-3.5 pl-3.5" :class="props.opaque ? 'bg-surface shadow-lg shadow-black/30' : ''">
     <a v-if="props.link" :href="withSynchronizationParameter('index.html')" class="rounded-md px-2 py-1 text-xl font-bold text-white transition hover:text-accent">SFTools</a>
     <span v-else class="px-2 py-1 text-xl font-bold text-white">SFTools</span>
-    <nav class="flex items-center gap-1">
+    <nav class="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto overscroll-x-contain whitespace-nowrap [scrollbar-width:thin]">
       <slot name="nav-left" />
     </nav>
-    <div v-if="slots['nav-right']" class="ml-auto flex items-center gap-1">
+    <div v-if="slots['nav-right']" class="ml-auto flex shrink-0 items-center gap-1 max-md:hidden">
       <slot name="nav-right" />
     </div>
     <LocalePicker :class="{ 'ml-auto': !slots['nav-right'] }" />
