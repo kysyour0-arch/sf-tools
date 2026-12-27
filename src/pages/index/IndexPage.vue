@@ -1,9 +1,9 @@
 <template>
-  <div class="text-shadow-[0_0_10px_black]">
+  <div class="min-h-dvh text-shadow-[0_0_10px_black]">
     <div class="fixed inset-0 -z-20 bg-page bg-[url(/res/backgrounds/request.webp)] bg-cover bg-center bg-blend-overlay" />
     <img :src="IMAGE" alt="" width="300" class="fixed bottom-0 left-8 -z-10" />
 
-    <Page :opaque="false" width="1280px">
+    <Page :opaque="false" width="1440px">
       <template #nav-left>
         <CharacterSynchronization v-if="synchronization.isAvailable" :synchronization="synchronization" :pausable="false" />
       </template>
@@ -15,7 +15,7 @@
       </template>
 
       <IndexCredits v-if="showCredits" />
-      <TransitionGroup v-else tag="div" move-class="transition-[transform] duration-300 ease-out" enter-from-class="opacity-0" enter-active-class="transition-opacity duration-200" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <section v-else class="mx-auto w-full max-w-[1440px]">\n        <div class="mb-7 flex flex-col gap-2 rounded-2xl border border-line bg-surface/85 px-5 py-6 shadow-2xl shadow-black/20 sm:px-7 sm:py-8">\n          <span class="text-xs font-bold tracking-[0.22em] text-accent uppercase">S&F Intelligence</span>\n          <h1 class="text-2xl font-black tracking-tight text-white sm:text-3xl">Centrum narzędzi</h1>\n          <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">Wybierz narzędzie i przejdź bezpośrednio do wybranej funkcji. Ulubione skróty możesz ustawić przyciskiem gwiazdki.</p>\n        </div>\n        <TransitionGroup move-class="transition-[transform] duration-300 ease-out" enter-from-class="opacity-0" enter-active-class="transition-opacity duration-200" class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
         <template v-for="entry in entries" :key="entry.key">
           <ToolCard
             v-if="entry.tool"
