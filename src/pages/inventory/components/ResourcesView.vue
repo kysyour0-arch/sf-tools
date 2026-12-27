@@ -74,10 +74,10 @@ const RESOURCES = [
 
 const SUMMARY_MARGINS: Record<SummaryBlock['key'], string> = {
   current: '',
-  sold: 'mt-7',
-  dismantled: 'mt-7',
-  spendable: 'mt-14',
-  used: 'mt-7'
+  sold: 'mt-4 md:mt-7',
+  dismantled: 'mt-4 md:mt-7',
+  spendable: 'mt-5 md:mt-14',
+  used: 'mt-4 md:mt-7'
 }
 
 const localize = useLocalize('inventory')
