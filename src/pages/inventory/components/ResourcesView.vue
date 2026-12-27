@@ -1,9 +1,9 @@
 <template>
-  <div class="grid grid-cols-16 gap-x-7">
-    <div class="col-span-13">
+  <div class="resources-layout grid min-w-0 grid-cols-1 gap-4 md:grid-cols-16 md:gap-x-7">
+    <div class="min-w-0 md:col-span-13">
       <section v-for="section in sections" :key="section.list" class="mb-3.5 border" :class="section.border">
         <SFHeading level="5" class="py-1 pl-2.5 leading-tight">{{ localize.global(section.label) }}</SFHeading>
-        <div class="-mt-1 mb-1 grid grid-cols-5">
+        <div class="-mt-1 mb-1 grid grid-cols-2 gap-1 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
           <div v-for="entry in section.entries" :key="entry.id" class="p-1">
             <ResourceItemCard :entry="entry" :upgrades="getUpgrades(entry)" :ready="ready" :dismantled="dismantledIds.includes(entry.id)" @toggle="toggleDismantled(entry.id)" @upgrade="(value) => setUpgrades(entry, value)" />
           </div>
@@ -11,18 +11,18 @@
       </section>
     </div>
 
-    <div class="col-span-3">
+    <div class="min-w-0 md:col-span-3">
       <section class="border border-white px-1 pb-2">
-        <div class="h-[61.5em] border border-transparent p-1 pb-0">
+        <div class="h-auto border border-transparent p-1 pb-0 md:h-[61.5em]">
           <div class="-mt-1 border-b border-line-strong text-center">
             <SFHeading level="5" class="py-1 pl-2.5 leading-tight">{{ localize('section.summary') }}</SFHeading>
           </div>
-          <div class="mt-2 flex flex-col pl-2">
+          <div class="mt-2 flex flex-col px-1 md:pl-2">
             <template v-for="block in summary" :key="block.key">
               <div class="font-bold" :class="SUMMARY_MARGINS[block.key]">{{ localize(`summary.${block.key}`) }}</div>
               <div v-for="resource in RESOURCES" :key="resource.key" class="flex" :class="{ 'text-danger': block.key === 'spendable' && block.value[resource.key] < 0 }">
-                <span class="flex-[0_0_66%] pr-3.5 text-right whitespace-nowrap">{{ formatSpacedNumber(block.value[resource.key]) }}</span>
-                <span class="flex-[0_0_34%]">
+                <span class="min-w-0 flex-[0_0_66%] pr-2 text-right md:pr-3.5">{{ formatSpacedNumber(block.value[resource.key]) }}</span>
+                <span class="min-w-0 flex-[0_0_34%]">
                   <img :src="resource.icon" alt="" class="-mt-2 -mr-1 -mb-2 inline-block size-[2em] max-w-none align-baseline" />
                 </span>
               </div>
