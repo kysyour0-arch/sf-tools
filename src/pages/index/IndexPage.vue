@@ -10,7 +10,7 @@
 
       <template #nav-right>
         <SFButton v-if="!showCredits" variant="outline" @click="assistantOpen = !assistantOpen">
-          <SFIcon name="sparkles" class="mr-2" /> Asystent AI
+          <SFIcon name="message" class="mr-2" /> Asystent AI
         </SFButton>
         <SFButton v-if="!showCredits" variant="ghost" icon :title="managing ? localize('manage_done') : localize('manage')" :aria-label="managing ? localize('manage_done') : localize('manage')" :aria-pressed="managing" @click="managing = !managing">
           <SFIcon :name="managing ? 'star-solid' : 'star'" :class="{ 'text-accent': managing }" />
