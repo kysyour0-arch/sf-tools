@@ -3,7 +3,7 @@
     <div class="min-w-0 md:col-span-13">
       <section v-for="section in sections" :key="section.list" class="mb-3.5 border" :class="section.border">
         <SFHeading level="5" class="py-1 pl-2.5 leading-tight">{{ localize.global(section.label) }}</SFHeading>
-        <div class="-mt-1 mb-1 grid grid-cols-2 gap-1 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+        <div class="-mt-1 mb-1 grid grid-cols-1 min-[480px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2">
           <div v-for="entry in section.entries" :key="entry.id" class="p-1">
             <ResourceItemCard :entry="entry" :upgrades="getUpgrades(entry)" :ready="ready" :dismantled="dismantledIds.includes(entry.id)" @toggle="toggleDismantled(entry.id)" @upgrade="(value) => setUpgrades(entry, value)" />
           </div>
