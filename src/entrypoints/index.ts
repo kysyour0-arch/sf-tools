@@ -1,3 +1,4 @@
+import '~/integration/bridge'
 import '~/core/sentry'
 import '~/styles/main.css'
 import IndexPage from '~/pages/index/IndexPage.vue'
