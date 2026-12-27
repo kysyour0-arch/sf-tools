@@ -8,7 +8,7 @@
       <SFTabs v-model="tab" :options="tabOptions" />
     </template>
 
-    <div v-if="tab === 'fortress' || tab === 'underworld'" class="fixed top-[84px] right-[28px] z-[99] w-[216px] rounded-md border border-line bg-surface p-3.5">
+    <div v-if="tab === 'fortress' || tab === 'underworld'" class="fixed top-[84px] right-[28px] z-[99] w-[216px] rounded-md border border-line bg-surface p-3.5 max-md:static max-md:mb-4 max-md:w-full">
       <SFHeading level="5" class="mb-3.5">{{ localize('float.title') }}</SFHeading>
       <div class="flex flex-col gap-3.5">
         <SFNumber v-model="fortressLevel" :label="localize.global('editor.level')" :min="1" :max="999" :step="1" />
