@@ -1,5 +1,5 @@
 <template>
-  <div class="relative h-[27em] border p-1 text-xs leading-5 text-white" :class="props.dismantled ? 'border-accent shadow-[0_0_2px_2px_orange]' : 'border-line-strong'">
+  <div class="relative h-[27em] min-w-0 border p-1 text-xs leading-5 text-white" :class="props.dismantled ? 'border-accent shadow-[0_0_2px_2px_orange]' : 'border-line-strong'">
     <button type="button" class="flex h-[5.5em] w-full cursor-pointer flex-col items-stretch border-b border-line-strong pb-0.5 text-center font-bold focus-visible:outline-2 focus-visible:outline-accent" :aria-pressed="props.dismantled" @click="emit('toggle')">
       <span class="flex flex-wrap justify-center gap-x-1">
         <span v-if="props.entry.item.HasEnchantment" class="text-xs font-normal text-[magenta] italic">{{ localize('tag.enchanted') }}</span>
