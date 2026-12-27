@@ -9,11 +9,15 @@
       </template>
 
       <template #nav-right>
+        <SFButton v-if="!showCredits" variant="outline" @click="assistantOpen = !assistantOpen">
+          <SFIcon name="sparkles" class="mr-2" /> Asystent AI
+        </SFButton>
         <SFButton v-if="!showCredits" variant="ghost" icon :title="managing ? localize('manage_done') : localize('manage')" :aria-label="managing ? localize('manage_done') : localize('manage')" :aria-pressed="managing" @click="managing = !managing">
           <SFIcon :name="managing ? 'star-solid' : 'star'" :class="{ 'text-accent': managing }" />
         </SFButton>
       </template>
 
+      <AssistantPanel v-if="assistantOpen && !showCredits" :player="synchronization.player" @close="assistantOpen = false" />
       <IndexCredits v-if="showCredits" />
       <section v-else class="mx-auto w-full max-w-[1440px]">
         <div class="mb-6 overflow-hidden rounded-2xl border border-line bg-surface/90 shadow-2xl shadow-black/30">
@@ -149,6 +153,7 @@ import { useLocalize } from '@utils/localization'
 import { useGameSynchronization, withSynchronizationParameter } from '@utils/synchronization'
 import { useInterval } from '@utils/utils'
 import IndexCredits from './components/IndexCredits.vue'
+import AssistantPanel from '~/integration/AssistantPanel.vue'
 import ToolCard from './components/ToolCard.vue'
 import { TOOLS } from './tools'
 import { MODULE_VERSION_MAJOR, Site } from '~/core/site'
@@ -206,6 +211,7 @@ const synchronization = useGameSynchronization({
 })
 
 const showCredits = ref(false)
+const assistantOpen = ref(false)
 
 const managing = ref(false)
 
