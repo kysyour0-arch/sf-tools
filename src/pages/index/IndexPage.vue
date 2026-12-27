@@ -16,34 +16,96 @@
 
       <IndexCredits v-if="showCredits" />
       <section v-else class="mx-auto w-full max-w-[1440px]">
-        <div class="mb-7 flex flex-col gap-2 rounded-2xl border border-line bg-surface/85 px-5 py-6 shadow-2xl shadow-black/20 sm:px-7 sm:py-8">
-          <span class="text-xs font-bold tracking-[0.22em] text-accent uppercase">S&F Intelligence</span>
-          <h1 class="text-2xl font-black tracking-tight text-white sm:text-3xl">Centrum narzędzi</h1>
-          <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">Wybierz narzędzie i przejdź bezpośrednio do wybranej funkcji. Ulubione skróty możesz ustawić przyciskiem gwiazdki.</p>
+        <div class="mb-6 overflow-hidden rounded-2xl border border-line bg-surface/90 shadow-2xl shadow-black/30">
+          <div class="flex flex-col gap-5 p-5 sm:p-7 xl:flex-row xl:items-end xl:justify-between">
+            <div class="max-w-3xl">
+              <span class="text-xs font-black tracking-[0.24em] text-accent uppercase">S&F Intelligence</span>
+              <h1 class="mt-2 text-3xl font-black tracking-tight text-white sm:text-4xl">Centrum dowodzenia</h1>
+              <p class="mt-2 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">Wszystkie narzędzia SFTools w jednym miejscu. Wybierz kategorię z menu lub otwórz narzędzie bezpośrednio z pulpitu.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2 sm:flex sm:gap-3">
+              <div class="rounded-xl border border-line bg-page/70 px-4 py-3">
+                <span class="block text-2xl font-black text-white">{{ tools.length }}</span>
+                <span class="text-xs text-muted">narzędzi</span>
+              </div>
+              <div class="rounded-xl border border-line bg-page/70 px-4 py-3">
+                <span class="block text-2xl font-black text-white">{{ favoriteTools.length }}</span>
+                <span class="text-xs text-muted">ulubionych</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 border-t border-line bg-page/40 px-5 py-3 sm:px-7">
+            <a v-for="group in GROUPS" :key="group" :href="`#tools-${group}`" class="rounded-lg border border-line bg-surface px-3 py-2 text-xs font-bold text-muted transition hover:border-accent/60 hover:text-white">{{ localize(`groups.${group}`) }}</a>
+          </div>
         </div>
-        <TransitionGroup move-class="transition-[transform] duration-300 ease-out" enter-from-class="opacity-0" enter-active-class="transition-opacity duration-200" class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
-        <template v-for="entry in entries" :key="entry.key">
-          <ToolCard
-            v-if="entry.tool"
-            :href="getAddress(entry.tool)"
-            :title="entry.tool.title"
-            :author="entry.tool.author"
-            :description="entry.tool.description"
-            :picture="entry.tool.picture"
-            :icon="entry.tool.icon"
-            :wip="entry.tool.wip"
-            :external="entry.tool.external"
-            :favorite="favorites.includes(entry.tool.href)"
-            :managing="managing"
-            :movable="entry.top"
-            :dragging="dragged === entry.key"
-            @favorite="toggleFavorite(entry.tool.href)"
-            @pointerdown="startDrag($event, entry)"
-            @keydown="moveFavorite($event, entry)"
-          />
-          <SFHeading v-else level="2" type="accent" class="col-span-full mt-5 text-base! font-black! tracking-[0.08em] uppercase first:mt-0">{{ localize(`groups.${entry.group}`) }}</SFHeading>
-        </template>
-        </TransitionGroup>
+
+        <div class="grid grid-cols-1 items-start gap-5 lg:grid-cols-[220px_minmax(0,1fr)] xl:gap-7">
+          <aside class="rounded-2xl border border-line bg-surface/85 p-3 shadow-xl shadow-black/20 lg:sticky lg:top-20">
+            <div class="px-3 pb-3 pt-2 text-xs font-black tracking-[0.16em] text-muted uppercase">Nawigacja</div>
+            <nav class="grid grid-cols-2 gap-2 lg:grid-cols-1">
+              <a v-for="group in GROUPS" :key="group" :href="`#tools-${group}`" class="flex min-h-11 items-center rounded-xl border border-transparent px-3 py-2 text-sm font-semibold text-white transition hover:border-line hover:bg-page/70 hover:text-accent">{{ localize(`groups.${group}`) }}</a>
+            </nav>
+            <div class="mt-4 border-t border-line pt-4">
+              <div class="px-3 text-xs font-black tracking-[0.16em] text-muted uppercase">Skróty</div>
+              <p class="px-3 pt-2 text-xs leading-relaxed text-muted">Użyj gwiazdki w prawym górnym rogu, aby przypiąć najczęściej używane narzędzia.</p>
+            </div>
+          </aside>
+
+          <div class="min-w-0 space-y-8">
+            <section v-if="favoriteTools.length" id="tools-favorites" class="scroll-mt-24">
+              <div class="mb-3 flex items-center justify-between gap-3">
+                <h2 class="text-lg font-black tracking-wide text-white">Ulubione</h2>
+                <span class="rounded-full border border-line bg-surface px-3 py-1 text-xs text-muted">{{ favoriteTools.length }}</span>
+              </div>
+              <TransitionGroup move-class="transition-[transform] duration-300 ease-out" enter-from-class="opacity-0" enter-active-class="transition-opacity duration-200" class="grid grid-cols-1 gap-3 sm:grid-cols-2 2xl:grid-cols-3">
+                <ToolCard
+                  v-for="tool in favoriteTools"
+                  :key="`favorite-${tool.href}`"
+                  :href="getAddress(tool)"
+                  :title="tool.title"
+                  :author="tool.author"
+                  :description="tool.description"
+                  :picture="tool.picture"
+                  :icon="tool.icon"
+                  :wip="tool.wip"
+                  :external="tool.external"
+                  :favorite="true"
+                  :managing="managing"
+                  :movable="true"
+                  :dragging="dragged === `favorite-${tool.href}`"
+                  @favorite="toggleFavorite(tool.href)"
+                  @pointerdown="startDrag($event, { key: `favorite-${tool.href}`, tool, top: true })"
+                  @keydown="moveFavorite($event, { key: `favorite-${tool.href}`, tool, top: true })"
+                />
+              </TransitionGroup>
+            </section>
+
+            <section v-for="group in GROUPS" :id="`tools-${group}`" :key="group" class="scroll-mt-24">
+              <div class="mb-3 flex items-center gap-3 border-b border-line pb-3">
+                <h2 class="text-lg font-black tracking-wide text-white">{{ localize(`groups.${group}`) }}</h2>
+                <span class="h-px flex-1 bg-line" />
+                <span class="rounded-full border border-line bg-surface px-3 py-1 text-xs text-muted">{{ tools.filter(tool => tool.group === group).length }}</span>
+              </div>
+              <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 2xl:grid-cols-3">
+                <ToolCard
+                  v-for="tool in tools.filter(tool => tool.group === group)"
+                  :key="tool.href"
+                  :href="getAddress(tool)"
+                  :title="tool.title"
+                  :author="tool.author"
+                  :description="tool.description"
+                  :picture="tool.picture"
+                  :icon="tool.icon"
+                  :wip="tool.wip"
+                  :external="tool.external"
+                  :favorite="favorites.includes(tool.href)"
+                  :managing="managing"
+                  @favorite="toggleFavorite(tool.href)"
+                />
+              </div>
+            </section>
+          </div>
+        </div>
       </section>
 
       <template #footer-left>
