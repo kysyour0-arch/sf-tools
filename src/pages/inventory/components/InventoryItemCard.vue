@@ -1,6 +1,6 @@
 <template>
-  <button type="button" class="relative flex w-full flex-col items-stretch border p-1 text-left text-xs leading-5 text-white focus-visible:outline-2 focus-visible:outline-accent enabled:cursor-pointer" :class="[props.collapsed ? 'h-[5.65em]' : 'h-[36em]', HIGHLIGHT_CLASSES[props.highlight ?? 'none']]">
-    <span class="block h-[5.5em] min-w-0 shrink-0 overflow-hidden pb-0.5 text-center font-bold break-words" :class="{ 'border-b border-line-strong': !props.collapsed }">
+  <button type="button" class="relative flex min-w-0 w-full flex-col items-stretch border p-2 text-left text-sm leading-5 text-white focus-visible:outline-2 focus-visible:outline-accent enabled:cursor-pointer max-md:!h-auto max-md:min-h-[4.75em]" :class="[props.collapsed ? 'h-[5.65em]' : 'h-[36em]', HIGHLIGHT_CLASSES[props.highlight ?? 'none']]">
+    <span class="block h-[5.5em] min-w-0 shrink-0 overflow-hidden pb-0.5 text-center font-bold break-words max-md:h-auto max-md:min-h-[3.5em] max-md:whitespace-normal max-md:overflow-visible" :class="{ 'border-b border-line-strong': !props.collapsed }">
       <span class="flex flex-wrap justify-center gap-x-1">
         <span v-for="tag in tags" :key="tag" class="text-xs font-normal italic" :class="TAG_CLASSES[tag]">{{ localize(`tag.${tag}`) }}</span>
       </span>
