@@ -550,6 +550,17 @@
     min-width: 0;
   }
 
+  /* Legacy 16-column toolbars become a vertical stack on narrow screens. */
+  .grid.grid-cols-16 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .grid.grid-cols-16 > * {
+    grid-column: 1 / -1 !important;
+    min-width: 0;
+  }
+
   .sftools-table {
     position: relative;
     display: block;
