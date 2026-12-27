@@ -9,7 +9,7 @@
 
       <section class="border border-white">
         <SFHeading level="5" class="py-1 pl-2.5 leading-tight">{{ localize('section.equipped') }}</SFHeading>
-        <div class="-mt-1 mb-1 grid grid-cols-2 gap-1 md:flex md:flex-col">
+        <div class="-mt-1 mb-1 grid grid-cols-1 min-[480px]:grid-cols-2 gap-2 md:flex md:flex-col">
           <div v-for="entry in equipped" :key="entry.id" class="p-1">
             <InventoryItemCard :item="entry.item" :player="props.player" :collapsed="!expandedIds.includes(entry.id)" :highlight="entry.id === baseId ? 'base' : undefined" @click="selectBase(entry.id)" @contextmenu="(event: MouseEvent) => toggleExpanded(entry.id, event)" />
           </div>
@@ -20,7 +20,7 @@
     <div class="min-w-0 md:col-span-10">
       <section v-for="section in sections" :key="section.list" class="mb-3.5 border" :class="section.border">
         <SFHeading level="5" class="py-1 pl-2.5 leading-tight">{{ localize.global(section.label) }}</SFHeading>
-        <div class="-mt-1 mb-1 grid grid-cols-2 gap-1 sm:grid-cols-3 md:grid-cols-4">
+        <div class="-mt-1 mb-1 grid grid-cols-1 min-[480px]:grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
           <div v-for="entry in section.entries" :key="entry.id" class="p-1">
             <InventoryItemCard :item="entry.item" :player="props.player" :hide-sell="section.list === 'shops'" :highlight="comparedIds.includes(entry.id) ? 'compared' : undefined" :comparison="comparisons[entry.id]" :disabled="!baseEntry" @click="toggleCompared(entry.id)" />
           </div>
