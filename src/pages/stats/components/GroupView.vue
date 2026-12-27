@@ -327,7 +327,7 @@ function renderMobileCards() {
   }
 
   const extraRows = Array.from(source.querySelectorAll<HTMLTableRowElement>('tr')).filter((row) => !row.classList.contains('css-entry') && !row.classList.contains('headers') && !row.hasAttribute('data-entry-injector'))
-  const extraTexts = extraRows.map((row) => row.textContent?.replace(/\\s+/g, ' ').trim() || '').filter(Boolean)
+  const extraTexts = extraRows.map((row) => row.textContent?.replace(/\s+/g, ' ').trim() || '').filter(Boolean)
   if (extraTexts.length) {
     const panel = document.createElement('section')
     panel.className = 'group-mobile-summary'
@@ -410,7 +410,7 @@ function exportFile() {
 .group-mobile-cards { display: none; }
 @media (max-width: 767px) {
   .group-mobile-cards { display: grid; gap: 0.75rem; margin: 0.5rem 0 1rem; }
-  :deep(.sftools-table) { display: none !important; }
+  .sftools-table { display: none !important; }
   .group-mobile-card, .group-mobile-summary { min-width: 0; padding: 0.85rem; border: 1px solid rgb(255 255 255 / 0.14); border-radius: 0.8rem; background: #1b1c1d; box-shadow: 0 3px 12px rgb(0 0 0 / 0.18); }
   .group-mobile-card-clickable { cursor: pointer; }
   .group-mobile-card-heading { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding-bottom: 0.55rem; border-bottom: 1px solid rgb(255 255 255 / 0.12); }
