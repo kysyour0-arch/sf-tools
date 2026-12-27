@@ -29,7 +29,7 @@ export type SfiPlayerSummary = {
     light: number
     shadow: number
     class: number
-    portal: number
+    tower: number
   }
 }
 
@@ -101,10 +101,10 @@ export function summarizeSfiPlayer(player: PlayerModel): SfiPlayerSummary {
     equipmentSlots: Object.values(player.Items).filter(Boolean).length,
     backpackItems: count(player.Inventory?.Backpack),
     dungeonProgress: {
-      light: count(player.Dungeons?.Light),
+      light: count(player.Dungeons?.Normal),
       shadow: count(player.Dungeons?.Shadow),
       class: count(player.Dungeons?.Class),
-      portal: count(player.Dungeons?.Portal)
+      tower: Number(player.Dungeons?.Tower ?? 0)
     }
   }
 }
