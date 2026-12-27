@@ -508,19 +508,48 @@
   }
 }
 
-/* Mobile layout: keep statistics readable without page zooming. */
+/* Mobile layout: keep every tool inside the viewport without distorting desktop grids. */
 @media (max-width: 767px) {
-  .grid.grid-cols-16 {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.5rem;
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
   }
-  .grid.grid-cols-16 > * {
-    grid-column: 1 / -1 !important;
+
+  main {
+    min-width: 0;
+    overflow-x: clip;
+  }
+
+  main > *,
+  main :is(section, article, form, fieldset) {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  main :is(h1, h2, h3, h4, h5, p, label, a, th, td) {
+    overflow-wrap: anywhere;
+  }
+
+  main :is(input, select, textarea) {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  main .overflow-x-auto {
+    max-width: 100%;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  main .grid {
     min-width: 0;
   }
-  .grid.grid-cols-16 .flex.items-start {
-    flex-wrap: wrap;
+
+  main .grid > * {
+    min-width: 0;
   }
+
   .sftools-table {
     position: relative;
     display: block;
@@ -531,11 +560,9 @@
     -webkit-overflow-scrolling: touch;
     font-size: 1.05em;
   }
+
   .sftools-table > tbody {
     width: max-content;
-  }
-  main {
-    overflow-x: hidden;
   }
 }
 @media (max-width: 420px) {
