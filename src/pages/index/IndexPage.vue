@@ -17,6 +17,10 @@
         </SFButton>
       </template>
 
+      <SFButton v-if="!showCredits" class="fixed bottom-5 right-4 z-40 shadow-xl md:hidden" variant="outline" @click="assistantOpen = !assistantOpen">
+        <SFIcon name="message" class="mr-2" /> Asystent AI
+      </SFButton>
+
       <AssistantPanel v-if="assistantOpen && !showCredits" :player="synchronization.player" @close="assistantOpen = false" />
       <IndexCredits v-if="showCredits" />
       <section v-else class="mx-auto w-full max-w-[1440px]">
