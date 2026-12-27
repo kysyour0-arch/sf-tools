@@ -16,7 +16,7 @@
           <SFButton variant="outline" block class="md:col-span-4" :disabled="!isEditorValid" @click="addPlayer">
             {{ localize.global('simulator.add') }}
           </SFButton>
-          <div class="col-span-4">
+          <div class="md:col-span-4">
             <SFButton v-if="selectedIndex >= 0" variant="outline" block :disabled="!isEditorValid" @click="savePlayer">
               {{ localize.global('simulator.save') }}
             </SFButton>
