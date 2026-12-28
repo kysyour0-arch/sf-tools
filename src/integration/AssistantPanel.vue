@@ -13,12 +13,12 @@
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div class="min-w-0">
             <p class="text-sm font-bold text-white">{{ player ? 'Postać połączona' : 'Połącz postać z asystentem' }}</p>
-            <p class="mt-1 text-xs leading-relaxed text-muted">{{ player ? `${player.Name} · ${player.Prefix} · poziom ${player.Level}` : 'Uruchom synchronizację SFTools. Otwórz grę w przeglądarce z aktywnym rozszerzeniem SFTools, a dane postaci zostaną przekazane automatycznie.' }}</p>
+            <p class="mt-1 text-xs leading-relaxed text-muted">{{ player ? `${player.Name} · ${player.Prefix} · poziom ${player.Level}` : 'Zaloguj się na konto Shakes & Fidget i wybierz postać. Nie potrzebujesz rozszerzenia przeglądarki.' }}</p>
           </div>
-          <button v-if="!player" type="button" class="shrink-0 rounded-xl bg-accent px-4 py-3 text-sm font-black text-page transition hover:brightness-110" @click="synchronization.turnOn()">Połącz postać</button>
+          <button type="button" class="shrink-0 rounded-xl bg-accent px-4 py-3 text-sm font-black text-page transition hover:brightness-110" @click="connectCharacter()">{{ player ? 'Zmień postać' : 'Zaloguj i połącz' }}</button>
           <span v-else class="shrink-0 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-xs font-bold text-emerald-300">Połączono</span>
         </div>
-        <p v-if="!player && synchronization.isActive" class="mt-2 text-xs text-accent">Synchronizacja jest włączona. Czekam na dane z gry…</p>
+        <p v-if="!player && synchronization.isActive" class="mt-2 text-xs text-accent">Synchronizacja desktopowa jest aktywna. Możesz też połączyć konto bezpośrednio powyżej.</p>
       </div>
       <div class="flex flex-wrap gap-2">
         <button v-for="prompt in prompts" :key="prompt" class="rounded-full border border-line bg-page/70 px-3 py-2 text-xs font-semibold text-muted transition hover:border-accent/60 hover:text-white" @click="question = prompt">{{ prompt }}</button>
@@ -48,13 +48,28 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref, shallowRef } from 'vue'
+import { useDialog } from '@utils/dialogs'
+import EndpointDialog from '~/endpoint/EndpointDialog.vue'
 import type { PlayerModel } from '~/core/models/player'
 
 import type { GameSynchronization } from '@utils/synchronization'
 
 const props = defineProps<{ player?: PlayerModel | null; synchronization: GameSynchronization }>()
-const emit = defineEmits<{ close: [] }>()
+const emit = defineEmits<{ close: []; connected: [player: PlayerModel] }>()
+const importedPlayer = shallowRef<PlayerModel | null>(null)
+const player = computed(() => props.player ?? importedPlayer.value)
+
+function connectCharacter() {
+  useDialog(EndpointDialog, { allowTemporary: true, assistantMode: true }, {
+    callback: (imported, character) => {
+      if (imported && character) {
+        importedPlayer.value = character
+        emit('connected', character)
+      }
+    }
+  })
+}
 const question = ref('')
 const loading = ref(false)
 const messages = ref<{ role: 'user' | 'assistant'; content: string }[]>([])
@@ -69,7 +84,7 @@ const knowledge = [
 ]
 
 function playerContext() {
-  const p = props.player
+  const p = player.value
   if (!p) return null
   const item = (value: unknown) => {
     if (!value || typeof value !== 'object') return null
