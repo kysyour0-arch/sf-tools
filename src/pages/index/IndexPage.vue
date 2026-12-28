@@ -21,7 +21,7 @@
         <SFIcon name="message" class="mr-2" /> Asystent AI
       </SFButton>
 
-      <AssistantPanel v-if="assistantOpen && !showCredits" :player="synchronization.player" :synchronization="synchronization" @close="assistantOpen = false" />
+      <AssistantPanel v-if="assistantOpen && !showCredits" :player="synchronization.player ?? assistantPlayer" :synchronization="synchronization" @connected="assistantPlayer = $event" @close="assistantOpen = false" />
       <IndexCredits v-if="showCredits" />
       <section v-else class="mx-auto w-full max-w-[1440px]">
         <div class="mb-6 overflow-hidden rounded-2xl border border-line bg-surface/90 shadow-2xl shadow-black/30">
@@ -148,7 +148,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, ref } from 'vue'
+import { computed, nextTick, ref, shallowRef } from 'vue'
 import SFButton from '@library/SFButton.vue'
 import SFHeading from '@library/SFHeading.vue'
 import SFIcon from '@library/SFIcon.vue'
@@ -216,6 +216,7 @@ const synchronization = useGameSynchronization({
 
 const showCredits = ref(false)
 const assistantOpen = ref(false)
+const assistantPlayer = shallowRef<import('~/core/models/player').PlayerModel | null>(null)
 
 const managing = ref(false)
 
