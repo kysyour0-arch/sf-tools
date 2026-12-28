@@ -172,7 +172,7 @@ export function useGameSynchronization(options: GameSynchronizationOptions) {
 
     window.history.replaceState(window.history.state, '', url)
 
-    source.value = lastSource
+    source.value = lastSource ?? ''
     isPaused.value = false
     lastSnapshot = ''
 
