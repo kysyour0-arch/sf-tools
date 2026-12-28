@@ -146,7 +146,7 @@ import { getErrorMessage, getTimestampOffset, useSubmit } from '@utils/utils'
 import { useComponentValidation } from '@utils/validations'
 import CharacterTile from '~/components/CharacterTile.vue'
 import { Logger } from '~/core/logger'
-import type { PlayerModel } from '~/core/models/player'
+import { PlayerModel } from '~/core/models/player'
 import { Site } from '~/core/site'
 import { Store } from '~/core/store'
 import { DatabaseManager } from '~/data/database-manager'
@@ -240,13 +240,13 @@ const selectedCharacters = shallowRef<Character[]>([])
 
 const multiple = ref(props.assistantMode ? false : Site.options.endpoint_fetch_multiple)
 
+const capture = reactive<Capture>(getStoredCapture())
+
 if (props.assistantMode) {
   capture.base = 'own'
   capture.guild = false
   capture.friends = false
 }
-
-const capture = reactive<Capture>(getStoredCapture())
 
 const hallOfFame = shallowRef<HallOfFame | null>(null)
 
