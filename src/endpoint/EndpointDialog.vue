@@ -40,7 +40,7 @@
         <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-line pb-2 max-sm:grid max-sm:grid-cols-[minmax(0,1fr)_auto] max-sm:gap-2">
           <SFHeading level="3" class="max-sm:col-span-2">{{ localize('step7.title') }}</SFHeading>
           <div class="flex min-w-0 flex-[1_1_240px] flex-wrap items-center justify-end gap-x-4 gap-y-2 max-sm:contents">
-            <SFToggleGroup :model-value="multiple ? 'multiple' : 'one'" :options="selectionOptions" variant="soft" class="max-sm:order-1 max-sm:[&_button]:px-3" :aria-label="localize('selection.title')" @update:model-value="selectMode" />
+            <SFToggleGroup v-if="!props.assistantMode" :model-value="multiple ? 'multiple' : 'one'" :options="selectionOptions" variant="soft" class="max-sm:order-1 max-sm:[&_button]:px-3" :aria-label="localize('selection.title')" @update:model-value="selectMode" />
             <div class="min-w-0 flex-[1_1_240px] sm:max-w-75">
               <SFInput v-model="search" type="search" :aria-label="localize('step7.search')" :placeholder="localize('step7.search')" />
             </div>
@@ -65,7 +65,7 @@
             />
           </li>
         </ul>
-        <div class="flex flex-col gap-1.5" role="group" :aria-label="localize('capture.title')">
+        <div v-if="!props.assistantMode" class="flex flex-col gap-1.5" role="group" :aria-label="localize('capture.title')">
           <div class="flex flex-wrap items-baseline gap-x-2">
             <span class="font-bold text-white">{{ localize('capture.title') }}</span>
             <span class="text-muted">{{ localize(multiple ? 'capture.note_multiple' : 'capture.note') }}</span>
@@ -77,7 +77,7 @@
             <CaptureModeCard icon="/res/endpoint/mode_hof.webp" :title="localize('capture.hall_of_fame')" :selected="capture.base === 'hall_of_fame'" :disabled="multiple" @click="toggleBase('hall_of_fame')" />
           </div>
         </div>
-        <SFCheckbox v-if="props.allowTemporary" ref="temporary-ref" v-model="temporary" :label="localize('temporary')" />
+        <SFCheckbox v-if="props.allowTemporary && !props.assistantMode" ref="temporary-ref" v-model="temporary" :label="localize('temporary')" />
         <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
           <SFButton variant="ghost" block class="max-sm:col-span-2 max-sm:-mb-1 max-sm:min-h-8 max-sm:py-1 max-sm:text-sm" @click="useAnotherAccount">
             {{ localize('another_account') }}
@@ -151,6 +151,7 @@ import { Site } from '~/core/site'
 import { Store } from '~/core/store'
 import { DatabaseManager } from '~/data/database-manager'
 import { parseFaceData } from '~/playa/portraits'
+import { PlayaResponse } from '~/data/playa-response'
 import { Playa } from '~/playa/servers'
 import CaptureModeCard from './CaptureModeCard.vue'
 import EndpointHallOfFamePicker from './EndpointHallOfFamePicker.vue'
@@ -164,10 +165,12 @@ const props = defineProps<{
    * Offers to discard the capture when the page is closed
    */
   allowTemporary?: boolean
+  /** Returns the selected own character instead of importing it into the statistics database. */
+  assistantMode?: boolean
 }>()
 
 const emit = defineEmits<{
-  close: [imported: boolean]
+  close: [imported: boolean, player?: PlayerModel]
 }>()
 
 type Step = 'login' | 'loading' | 'progress' | 'character' | 'hall_of_fame' | 'warnings' | 'error'
@@ -235,7 +238,13 @@ const warnings = ref<string[]>([])
 const characters = shallowRef<Character[]>([])
 const selectedCharacters = shallowRef<Character[]>([])
 
-const multiple = ref(Site.options.endpoint_fetch_multiple)
+const multiple = ref(props.assistantMode ? false : Site.options.endpoint_fetch_multiple)
+
+if (props.assistantMode) {
+  capture.base = 'own'
+  capture.guild = false
+  capture.friends = false
+}
 
 const capture = reactive<Capture>(getStoredCapture())
 
@@ -315,6 +324,7 @@ function getStoredCapture(): Capture {
 }
 
 function getMode(): EndpointMode {
+  if (props.assistantMode) return 'own'
   if (capture.base === 'hall_of_fame') return 'hall_of_fame'
   if (capture.base === 'manual') return 'own'
   if (capture.guild) return capture.friends ? 'guild_friends' : 'guild'
@@ -534,6 +544,24 @@ function showError(error: unknown) {
 }
 
 async function importCapture(text: string) {
+  if (props.assistantMode) {
+    try {
+      const parsed = JSON.parse(text) as unknown
+      const imported = PlayaResponse.importData(parsed)
+      const own = imported.players.find((player) => player.own)
+
+      if (!own) {
+        throw new Error('Nie znaleziono własnej postaci w danych pobranych z gry.')
+      }
+
+      close(true, new PlayerModel(own))
+    } catch (error) {
+      showError(error)
+    }
+
+    return
+  }
+
   try {
     await DatabaseManager.import(text, Date.now(), getTimestampOffset(), { temporary: temporary.value })
   } catch (error) {
@@ -548,13 +576,13 @@ async function importCapture(text: string) {
   }
 }
 
-function close(imported: boolean) {
+function close(imported: boolean, player?: PlayerModel) {
   if (controller) {
     void controller.destroy()
 
     controller = undefined
   }
 
-  emit('close', imported)
+  emit('close', imported, player)
 }
 </script>
