@@ -16,7 +16,7 @@
             <p class="mt-1 text-xs leading-relaxed text-muted">{{ player ? `${player.Name} · ${player.Prefix} · poziom ${player.Level}` : 'Zaloguj się na konto Shakes & Fidget i wybierz postać. Nie potrzebujesz rozszerzenia przeglądarki.' }}</p>
           </div>
           <button type="button" class="shrink-0 rounded-xl bg-accent px-4 py-3 text-sm font-black text-page transition hover:brightness-110" @click="connectCharacter()">{{ player ? 'Zmień postać' : 'Zaloguj i połącz' }}</button>
-          <span v-else class="shrink-0 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-xs font-bold text-emerald-300">Połączono</span>
+          <span v-if="player" class="shrink-0 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-xs font-bold text-emerald-300">Połączono</span>
         </div>
         <p v-if="!player && synchronization.isActive" class="mt-2 text-xs text-accent">Synchronizacja desktopowa jest aktywna. Możesz też połączyć konto bezpośrednio powyżej.</p>
       </div>
