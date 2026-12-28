@@ -9,6 +9,17 @@
       <button class="rounded-lg border border-line px-3 py-2 text-sm font-bold text-muted transition hover:bg-page hover:text-white" @click="emit('close')">Zamknij</button>
     </div>
     <div class="grid gap-4 p-4 sm:p-6">
+      <div class="rounded-xl border border-line bg-page/70 p-3 sm:p-4">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div class="min-w-0">
+            <p class="text-sm font-bold text-white">{{ player ? 'Postać połączona' : 'Połącz postać z asystentem' }}</p>
+            <p class="mt-1 text-xs leading-relaxed text-muted">{{ player ? `${player.Name} · ${player.Prefix} · poziom ${player.Level}` : 'Uruchom synchronizację SFTools. Otwórz grę w przeglądarce z aktywnym rozszerzeniem SFTools, a dane postaci zostaną przekazane automatycznie.' }}</p>
+          </div>
+          <button v-if="!player" type="button" class="shrink-0 rounded-xl bg-accent px-4 py-3 text-sm font-black text-page transition hover:brightness-110" @click="synchronization.turnOn()">Połącz postać</button>
+          <span v-else class="shrink-0 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-xs font-bold text-emerald-300">Połączono</span>
+        </div>
+        <p v-if="!player && synchronization.isActive" class="mt-2 text-xs text-accent">Synchronizacja jest włączona. Czekam na dane z gry…</p>
+      </div>
       <div class="flex flex-wrap gap-2">
         <button v-for="prompt in prompts" :key="prompt" class="rounded-full border border-line bg-page/70 px-3 py-2 text-xs font-semibold text-muted transition hover:border-accent/60 hover:text-white" @click="question = prompt">{{ prompt }}</button>
       </div>
@@ -40,7 +51,9 @@
 import { ref } from 'vue'
 import type { PlayerModel } from '~/core/models/player'
 
-const props = defineProps<{ player?: PlayerModel | null }>()
+import type { GameSynchronization } from '@utils/synchronization'
+
+const props = defineProps<{ player?: PlayerModel | null; synchronization: GameSynchronization }>()
 const emit = defineEmits<{ close: [] }>()
 const question = ref('')
 const loading = ref(false)
