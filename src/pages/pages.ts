@@ -12,7 +12,13 @@ export async function createPage(metadata: SiteMetadata, component: Component) {
   // Site.run() replaces Site.data with this result, which keeps what the page set while mounting
   Site.ready(metadata, () => Site.data)
 
-  await loadTranslations(metadata.requires)
+  // A translation request must never prevent the application from mounting.
+  // This is especially important when the site is hosted below a sub-path.
+  try {
+    await loadTranslations(metadata.requires)
+  } catch (error) {
+    console.error('SFTools could not load translations; mounting with translation keys as fallback.', error)
+  }
 
   createVueApp(component).mount('#app')
 
