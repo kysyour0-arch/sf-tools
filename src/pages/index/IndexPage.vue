@@ -21,7 +21,7 @@
         <SFIcon name="message" class="mr-2" /> Asystent AI
       </SFButton>
 
-      <AssistantPanel v-if="assistantOpen && !showCredits" :player="synchronization.player" @close="assistantOpen = false" />
+      <AssistantPanel v-if="assistantOpen && !showCredits" :player="synchronization.player" :synchronization="synchronization" @close="assistantOpen = false" />
       <IndexCredits v-if="showCredits" />
       <section v-else class="mx-auto w-full max-w-[1440px]">
         <div class="mb-6 overflow-hidden rounded-2xl border border-line bg-surface/90 shadow-2xl shadow-black/30">
