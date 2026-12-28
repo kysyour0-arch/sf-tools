@@ -12,16 +12,16 @@
       <PlayerEditor ref="editor-ref" @copy="copyPlayer" />
 
       <div>
-        <div class="grid grid-cols-16 items-center gap-3.5">
-          <SFButton variant="outline" block class="col-span-4" :disabled="!isEditorValid" @click="addPlayer">
+        <div class="grid grid-cols-1 items-center gap-3.5 md:grid-cols-16">
+          <SFButton variant="outline" block class="md:col-span-4" :disabled="!isEditorValid" @click="addPlayer">
             {{ localize.global('simulator.add') }}
           </SFButton>
-          <div class="col-span-4">
+          <div class="md:col-span-4">
             <SFButton v-if="selectedIndex >= 0" variant="outline" block :disabled="!isEditorValid" @click="savePlayer">
               {{ localize.global('simulator.save') }}
             </SFButton>
           </div>
-          <div class="col-span-8 flex justify-end">
+          <div class="flex justify-end md:col-span-8">
             <SFTooltip :content="localize('gladiator_mode')">
               <SFButton variant="outline" icon :aria-label="localize('gladiator_mode')" :aria-pressed="gladiatorMode" :class="{ 'bg-accent text-black': gladiatorMode }" @click="toggleGladiatorMode">
                 <SFIcon name="bolt" />
@@ -30,8 +30,8 @@
           </div>
         </div>
 
-        <div class="mt-3.5 grid grid-cols-16 items-center gap-3.5">
-          <div class="col-span-4 flex gap-2">
+        <div class="mt-3.5 grid grid-cols-1 items-center gap-3.5 md:grid-cols-16">
+          <div class="flex gap-2 md:col-span-4">
             <SFTooltip :content="localize.global('simulator.clipboard.paste_mode')">
               <SFButton variant="outline" icon class="flex-1" :aria-label="localize.global('simulator.clipboard.paste_mode')" :aria-pressed="pasteMode" :class="{ 'bg-accent text-black': pasteMode }" @click="pasteMode = !pasteMode">
                 <SFIcon name="paste" />
@@ -43,8 +43,8 @@
               </SFButton>
             </SFTooltip>
           </div>
-          <SimulatorSettings ref="settings-ref" storage-key="guild_sim" :default-threads="4" :default-iterations="5000" class="col-span-7" />
-          <SFButton variant="outline" block :disabled="isSimulating ? 'loading' : isLogging || !canSimulate" class="col-span-5" @click="simulate">
+          <SimulatorSettings ref="settings-ref" storage-key="guild_sim" :default-threads="4" :default-iterations="5000" class="md:col-span-7" />
+          <SFButton variant="outline" block :disabled="isSimulating ? 'loading' : isLogging || !canSimulate" class="md:col-span-5" @click="simulate">
             {{ localize.global('simulator.simulate') }}
           </SFButton>
         </div>

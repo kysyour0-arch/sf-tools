@@ -1,18 +1,18 @@
 <template>
-  <header class="fixed inset-x-0 top-0 z-10 flex h-[50px] items-center gap-2 pr-3.5 pl-3.5" :class="props.opaque ? 'bg-surface shadow-lg shadow-black/30' : ''">
-    <a v-if="props.link" :href="withSynchronizationParameter('index.html')" class="rounded-md px-2 py-1 text-xl font-bold text-white transition hover:text-accent">SFTools</a>
-    <span v-else class="px-2 py-1 text-xl font-bold text-white">SFTools</span>
-    <nav class="flex items-center gap-1">
+  <header class="fixed inset-x-0 top-0 z-30 flex min-h-16 items-center gap-3 border-b border-line bg-surface/95 px-3.5 py-2 shadow-lg shadow-black/20 backdrop-blur-xl md:px-6" :class="props.opaque ? 'bg-surface shadow-lg shadow-black/30' : ''">
+    <a v-if="props.link" :href="withSynchronizationParameter('index.html')" class="shrink-0 rounded-xl px-3 py-2 text-lg font-black tracking-wide text-white transition hover:bg-surface-hover hover:text-accent">SFTools</a>
+    <span v-else class="shrink-0 rounded-xl px-3 py-2 text-lg font-black tracking-wide text-white">SFTools</span>
+    <nav class="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto overscroll-x-contain whitespace-nowrap py-1 [scrollbar-width:thin]">
       <slot name="nav-left" />
     </nav>
-    <div v-if="slots['nav-right']" class="ml-auto flex items-center gap-1">
+    <div v-if="slots['nav-right']" class="ml-auto flex shrink-0 items-center gap-1.5 max-md:hidden">
       <slot name="nav-right" />
     </div>
     <LocalePicker :class="{ 'ml-auto': !slots['nav-right'] }" />
   </header>
 
   <div class="max-md:flex max-md:min-h-dvh max-md:flex-col">
-    <main class="mx-auto w-full px-4 pt-[70px] pb-16 max-md:flex-1 md:max-w-[calc(var(--page-width)+2rem)]" :style="{ '--page-width': props.width }">
+    <main class="mx-auto w-full px-3 pt-24 pb-20 sm:px-5 md:max-w-[calc(var(--page-width)+2rem)] md:px-6" :style="{ '--page-width': props.width }">
       <slot />
     </main>
     <footer v-if="slots['footer-left'] || slots['footer-right']" class="pointer-events-none fixed inset-x-0 bottom-0 flex items-end justify-between gap-4 p-3 text-xs text-muted text-shadow-[0_0_10px_black] max-md:static max-md:flex-col max-md:items-center">

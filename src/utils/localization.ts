@@ -3,6 +3,8 @@ import { fetchWithRetries } from '~/core/api'
 import { Logger } from '~/core/logger'
 import { Site } from '~/core/site'
 
+const withBase = (url: string) => `${import.meta.env.BASE_URL}${url.replace(/^\/+/, '')}`
+
 export const LOCALES: Record<string, string> = {
   en: 'English',
   de: 'Deutsch',
@@ -54,7 +56,7 @@ async function fetchTranslation(value: string, url: string, ...path: string[]) {
     return {}
   }
 
-  const tree = await fetchWithRetries<TranslationTree>(url.replace('{{locale}}', value))
+  const tree = await fetchWithRetries<TranslationTree>(withBase(url).replace('{{locale}}', value))
 
   return flatten({}, tree, ...path)
 }

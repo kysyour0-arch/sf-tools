@@ -1,0 +1,34 @@
+name: S&F Intelligence integration checks
+
+on:
+  push:
+    branches: [sfi-integration]
+  pull_request:
+    branches: [gh-pages]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sfi-integration-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.6
+      - run: bun install --frozen-lockfile
+      - run: rustup target add wasm32-unknown-unknown
+      - run: bun run typecheck
+      - run: bun run test
+      - run: bun run build

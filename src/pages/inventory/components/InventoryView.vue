@@ -1,15 +1,15 @@
 <template>
-  <div class="grid grid-cols-16 gap-x-7">
-    <div class="col-span-3">
-      <div v-if="props.player.Companions" class="mb-5 flex h-[5em] w-full justify-between">
-        <button v-for="index in CHARACTERS" :key="index" type="button" class="h-fit w-[70px] cursor-pointer focus-visible:outline-2 focus-visible:outline-accent" :class="{ 'border border-[magenta] shadow-[0_0_2px_2px_magenta]': index === character }" :aria-pressed="index === character" @click="selectCharacter(index)">
+  <div class="inventory-layout grid min-w-0 grid-cols-1 gap-4 md:grid-cols-16 md:gap-x-7">
+    <div class="min-w-0 md:col-span-3">
+      <div v-if="props.player.Companions" class="mb-3 grid w-full grid-cols-4 gap-1 md:mb-5 md:flex md:h-[5em] md:justify-between">
+        <button v-for="index in CHARACTERS" :key="index" type="button" class="h-fit w-full max-w-[70px] cursor-pointer focus-visible:outline-2 focus-visible:outline-accent" :class="{ 'border border-[magenta] shadow-[0_0_2px_2px_magenta]': index === character }" :aria-pressed="index === character" @click="selectCharacter(index)">
           <img :src="`/res/portrait${index || ''}.png`" :alt="localize.global(CHARACTER_NAME_KEYS[index])" class="w-full" />
         </button>
       </div>
 
       <section class="border border-white">
         <SFHeading level="5" class="py-1 pl-2.5 leading-tight">{{ localize('section.equipped') }}</SFHeading>
-        <div class="-mt-1 mb-1 flex flex-col">
+        <div class="-mt-1 mb-1 grid grid-cols-1 min-[480px]:grid-cols-2 gap-2 md:flex md:flex-col">
           <div v-for="entry in equipped" :key="entry.id" class="p-1">
             <InventoryItemCard :item="entry.item" :player="props.player" :collapsed="!expandedIds.includes(entry.id)" :highlight="entry.id === baseId ? 'base' : undefined" @click="selectBase(entry.id)" @contextmenu="(event: MouseEvent) => toggleExpanded(entry.id, event)" />
           </div>
@@ -17,10 +17,10 @@
       </section>
     </div>
 
-    <div class="col-span-10">
+    <div class="min-w-0 md:col-span-10">
       <section v-for="section in sections" :key="section.list" class="mb-3.5 border" :class="section.border">
         <SFHeading level="5" class="py-1 pl-2.5 leading-tight">{{ localize.global(section.label) }}</SFHeading>
-        <div class="-mt-1 mb-1 grid grid-cols-4">
+        <div class="-mt-1 mb-1 grid grid-cols-1 min-[480px]:grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
           <div v-for="entry in section.entries" :key="entry.id" class="p-1">
             <InventoryItemCard :item="entry.item" :player="props.player" :hide-sell="section.list === 'shops'" :highlight="comparedIds.includes(entry.id) ? 'compared' : undefined" :comparison="comparisons[entry.id]" :disabled="!baseEntry" @click="toggleCompared(entry.id)" />
           </div>
@@ -28,25 +28,25 @@
       </section>
     </div>
 
-    <div class="col-span-3 text-right">
-      <div class="flex h-[6.5em] w-full flex-col">
+    <div class="min-w-0 text-left md:col-span-3 md:text-right">
+      <div class="mb-3 flex w-full flex-col gap-2 md:mb-0 md:h-[6.5em]">
         <SFButton size="sm" variant="outline" class="flex-[1_0_50%]" @click="flip">{{ localize('flip') }}</SFButton>
-        <div class="flex flex-[1_0_50%] items-center justify-around">
+        <div class="flex flex-wrap items-center justify-around gap-2 md:flex-[1_0_50%]">
           <SFCheckbox v-model="ignoreGems" :label="localize('ignore_gems')" />
           <SFCheckbox v-model="ignoreUpgrades" :label="localize('ignore_upgrades')" />
         </div>
       </div>
 
       <section class="border border-white px-1 pb-2">
-        <div class="h-[55em] border border-transparent p-1">
+        <div class="h-auto border border-transparent p-1 md:h-[55em]">
           <div class="-mt-1 border-b border-line-strong text-center">
             <SFHeading level="5" class="py-1 pl-2.5 leading-tight">{{ localize('section.overview') }}</SFHeading>
           </div>
-          <div class="mt-2 flex flex-col gap-[1lh] pl-2">
+          <div class="mt-2 flex flex-col gap-[1lh] px-1 md:pl-2">
             <div v-for="(lines, index) in statsGroups" :key="index" class="flex flex-col">
               <div v-for="line in lines" :key="line.label" class="flex" :class="{ 'text-accent': line.warn }">
-                <span class="flex-[0_0_40%] pr-3.5 text-right whitespace-nowrap">{{ formatSpacedNumber(line.value) }}</span>
-                <span class="flex-[0_0_60%] text-left">{{ line.label }}</span>
+                <span class="min-w-0 flex-[0_0_40%] pr-2 text-right md:pr-3.5">{{ formatSpacedNumber(line.value) }}</span>
+                <span class="min-w-0 flex-[0_0_60%] text-left break-words">{{ line.label }}</span>
               </div>
             </div>
           </div>

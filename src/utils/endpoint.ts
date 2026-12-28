@@ -128,7 +128,7 @@ export class EndpointController {
     await new Promise<void>((resolve) => {
       this.#iframe.addEventListener('load', () => resolve(), { once: true })
 
-      this.#iframe.src = '/endpoint/index.html'
+      this.#iframe.src = `${import.meta.env.BASE_URL}endpoint/index.html`
     })
 
     this.#window = this.#iframe.contentWindow as EndpointWindow
